@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <head>
+        <title>Layouting menggunakan Iframe</title>
+    </head>
+    <body>
+        <frameset rows="100, *, 50">
+            <frame src="header.html">
+                <frame cols="10, *">
+                    <frame src="menu.html">
+                        <frame src="content1.html" name="showframe">
+        </frameset>
+        <frame src="footer.html">
+        </frameset>
+     </body>
+</html>
