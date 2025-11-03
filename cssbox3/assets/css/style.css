@@ -1,0 +1,222 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  html, body {
+    height: 100%;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+  }
+  
+  .container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    gap: 15px;
+    padding: 15px 25px; 
+  }
+  
+  .top {
+    display: grid;
+    grid-template-columns: 20% 1fr; 
+    height: 15%;
+    gap: 15px;
+  }
+  
+  .middle {
+    display: grid;
+    grid-template-columns: 20% 1fr 20%;
+    height: 70%;
+    gap: 15px;
+  }
+  
+  .footer {
+    height: 15%;
+  }
+  
+  .box {
+    border: 2px solid #444;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.95);
+    overflow: hidden;
+    display: flex;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  }
+  
+  .album-box {
+    background: linear-gradient(45deg, #8B4513, #D2691E);
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+    color: white;
+    text-align: center;
+  }
+  
+  .album-title {
+    font-size: 1.1rem;
+    font-weight: bold;
+    margin-bottom: 8px;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+  }
+  
+  .album-year {
+    font-size: 0.9rem;
+    opacity: 0.9;
+  }
+
+  .side-box {
+    padding: 20px;
+    flex-direction: column;
+    overflow-y: auto;
+    background: rgba(255, 255, 255, 0.98);
+  }
+  
+  .side-content h3 {
+    color: #8B4513;
+    margin-bottom: 20px;
+    font-size: 1.3rem;
+    border-bottom: 3px solid #8B4513;
+    padding-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  
+  .song-list {
+    list-style: none;
+    margin-bottom: 25px;
+  }
+  
+  .song-list li {
+    padding: 12px 0;
+    border-bottom: 1px solid #eee;
+    font-size: 1rem;
+    color: #333;
+    transition: all 0.3s ease;
+  }
+  
+  .song-list li:hover {
+    background-color: #f8f8f8;
+    padding-left: 10px;
+    color: #8B4513;
+  }
+  
+  .concert-info {
+    background: linear-gradient(135deg, #8B4513, #A0522D);
+    color: white;
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 20px;
+  }
+  
+  .concert-info p {
+    margin: 8px 0;
+    font-size: 0.9rem;
+  }
+  
+  .members {
+    margin-bottom: 25px;
+  }
+  
+  .member {
+    padding: 12px 0;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  .member strong {
+    color: #8B4513;
+    font-size: 1rem;
+  }
+  
+  .member span {
+    color: #666;
+    font-size: 0.85rem;
+    font-style: italic;
+  }
+  
+  .tour-dates {
+    background: #f8f8f8;
+    padding: 15px;
+    border-radius: 8px;
+    border-left: 4px solid #8B4513;
+  }
+  
+  .tour-dates h4 {
+    margin: 0 0 12px 0;
+    color: #8B4513;
+    font-size: 1rem;
+  }
+  
+  .tour-dates ul {
+    list-style: none;
+    font-size: 0.9rem;
+    color: #555;
+  }
+  
+  .tour-dates li {
+    padding: 5px 0;
+    position: relative;
+    padding-left: 15px;
+  }
+  
+  .tour-dates li:before {
+    content: "•";
+    color: #8B4513;
+    position: absolute;
+    left: 0;
+  }
+  
+  .center-box {
+    padding: 0;
+    background: #000;
+  }
+  
+  .center-box video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  
+  .top .box:last-child {
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.98);
+  }
+  
+  .top .box:last-child img {
+    max-height: 85%;
+    max-width: 95%;
+    object-fit: contain;
+  }
+  
+  .footer {
+    background: linear-gradient(135deg, #8B4513, #A0522D);
+    color: white;
+    font-weight: bold;
+    font-size: 1.4rem;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+    letter-spacing: 2px;
+  }
+  
+  .side-box::-webkit-scrollbar {
+    width: 6px;
+  }
+  
+  .side-box::-webkit-scrollbar-track {
+    background: #f1f1f1;
+  }
+  
+  .side-box::-webkit-scrollbar-thumb {
+    background: #8B4513;
+    border-radius: 10px;
+  }
+
+  /* Ngulik Ngulik bang tipis tipis :) */
