@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftarkan Alumni</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <div class="form-container">
+        <h2>Daftarkan Alumni</h2>
+        <form>
+            <div class="form-group search-box">
+                <label for="name">Cari Nama Alumni :</label>
+                <input type="text" id="search" placeholder="search alumni...">
+            </div>
+
+            <div class="form-group">
+                <label for="prodi">Program Studi :</label>
+                <select id="prodi">
+                    <option value="Teknik Informatika">---Choose your study program---</option>
+                    <option value="Teknik Informatika">Informatika</option>
+                    <option value="Sistem Informasi">Sistem Informasi</option>
+                    <option value="Bisnis Digital">Bisnis Digital</option>
+                </select>
+            </div>
+
+            <div class="form-inline">
+                <div class="form-group small">
+                    <label for="tahunMasuk">Tahun Masuk :</label>
+                    <input type="number" id="tahunMasuk" placeholder="2020">
+                </div>
+                <div class="form-group small">
+                    <label for="tahunLulus">Tahun Lulus :</label>
+                    <input type="number" id="tahunLulus" placeholder="2024">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="linkedin">Alamat LinkedIn :</label>
+                <input type="text" id="linkedin" placeholder="https://linkedin.com/in/username">
+            </div>
+
+            <div class="form-group">
+                <label for="pekerjaan">Pekerjaan :</label>
+                <input type="text" id="pekerjaan" placeholder="Nama Pekerjaan">
+            </div>
+
+            <div class="form-group">
+                <label for="alamatKantor">Alamat Kantor :</label>
+                <textarea id="alamatKantor" rows="3" placeholder="Alamat lengkap kantor..."></textarea>
+            </div>
+
+            <div class="form-group radio-group">
+                <label>Pengurus Alumni :</label>
+                <label><input type="radio" name="pengurus" value="ya"> Ya</label>
+                <label><input type="radio" name="pengurus" value="tidak"> Tidak</label>
+            </div>
+
+            <div class="button-group">
+                <button type="submit" class="btn simpan">Simpan</button>
+                <button type="reset" class="btn reset">Reset</button>
+            </div>
+        </form>
+    </div>
+</body>
+</html>
