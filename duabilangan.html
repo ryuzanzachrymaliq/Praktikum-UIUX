@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dua Bilangan</title>
+    <style>
+        .container {
+            width: 300px;
+            margin: 50px auto;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            font-family: Arial, sans-serif;
+        }
+
+        input[type="number"], input[type="text"] {
+            width: 100%;
+            padding: 8px;
+            margin: 8px 0;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        label {
+            font-weight: bold;
+        }
+
+        p {
+            text-align: center;
+            font-size: 24px;
+            margin: 10px 0;
+        }
+
+        #hasil {
+            background-color: #f0f0f0;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Hitung Dua Bilangan</h2>
+        
+        <label>Bilangan 1</label>
+        <input onchange="hitungBil()" type="number" id="bil1" placeholder="Bilangan 1">
+
+        <br>
+
+        <p>+</p>
+
+        <label>Bilangan 2</label>
+        <input onchange="hitungBil()" type="number" id="bil2" placeholder="Bilangan 2">
+
+        <br>
+
+        <input type="text" id="hasil" placeholder="Hasil" readonly>
+    </div>
+
+    <script>
+        function hitungBil() {
+            let bil1 = parseInt(document.getElementById("bil1").value)
+            let bil2 = parseInt(document.getElementById("bil2").value)
+
+            let hasil = bil1 + bil2 
+
+            document.getElementById("hasil").value = hasil
+        }
+    </script>
+    
+</body>
+</html>
