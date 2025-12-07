@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chatbox</title>
+
+    <style>
+        body {
+            font-family: "Poppins", Arial;
+            height: 2000px;
+            padding: 20px;
+            background: #eef1f7;
+        }
+
+        .chatbox {
+            width: 300px;
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0px 8px 20px rgba(0,0,0,0.15);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            border: none;
+        }
+
+        .chat-header {
+            background: linear-gradient(135deg, #5093df, #135ca9);
+            color: white;
+            padding: 12px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .chat-messages {
+            height: 260px;
+            padding: 15px;
+            overflow-y: auto;
+            background: #f5f7fa;
+        }
+
+        .msg {
+            background: #d6eaff;
+            padding: 10px;
+            margin-bottom: 10px;
+            border-radius: 12px;
+            font-size: 14px;
+            max-width: 80%;
+            align-self: flex-end;
+            box-shadow: 0px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .chat-input {
+            display: flex;
+            border-top: 1px solid #ddd;
+        }
+
+        .chat-input input {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            outline: none;
+            font-size: 14px;
+            background: #f9f9f9;
+        }
+
+        .chat-input button {
+            background: #4c74af;
+            border: none;
+            padding: 12px 16px;
+            color: white;
+            cursor: pointer;
+            font-size: 14px;
+            border-left: 1px solid #ddd;
+            transition: 0.2s;
+        }
+
+        .chat-input button:hover {
+            background: #2d5168;
+        }
+
+        .chat-messages::-webkit-scrollbar {
+            width: 6px;
+        }
+        .chat-messages::-webkit-scrollbar-thumb {
+            background: #c5cbd6;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>HALO</h1>
+    <p>Coba Scroll deh chat nya tetep di kanan bawah loh 😲</p>
+
+    <div class="chatbox">
+        <div class="chat-header">💬 Chat</div>
+
+        <div class="chat-messages" id="chatMessages"></div>
+
+        <div class="chat-input">
+            <input type="text" id="chatInput" placeholder="Tulis pesan...">
+            <button id="sendBtn">Kirim</button>
+        </div>
+    </div>
+
+    <script>
+        const messages = document.getElementById("chatMessages");
+        const input = document.getElementById("chatInput");
+        const btn = document.getElementById("sendBtn");
+
+        function sendMessage() {
+            const text = input.value.trim();
+            if (text === "") return;
+
+            const message = document.createElement("div");
+            message.classList.add("msg");
+            message.textContent = text;
+
+            messages.appendChild(message);
+
+            messages.scrollTop = messages.scrollHeight;
+
+            input.value = "";
+        }
+
+        btn.addEventListener("click", sendMessage);
+
+        input.addEventListener("keypress", function(e) {
+            if (e.key === "Enter") sendMessage();
+        });
+    </script>
+
+</body>
+</html>

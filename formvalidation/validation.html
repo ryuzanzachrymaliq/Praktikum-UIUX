@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Validation</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f1f1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 30px;
+        }
+
+        .form-container {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            width: 350px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        input {
+            width: 100%;
+            padding: 9px;
+            margin-top: 5px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+
+        input.error-input {
+            border-color: red;
+        }
+
+        .error {
+            color: red;
+            font-size: 12px;
+            height: 14px;     
+            margin-bottom: 5px;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 15px;
+            border: none;
+            border-radius: 5px;
+            background: #2e7d32;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #256628;
+            transition: 0.3s;
+        }
+
+        #output {
+            margin-top: 22px;
+            width: 350px;
+            padding: 15px;
+            background: #fff;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            box-sizing: border-box;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="form-container">
+        <h2>Form Keberangkatan</h2>
+
+        <form id="myForm">
+            <label>Nama</label>
+            <input type="text" id="nama" placeholder="Isi nama kamu" required>
+            <div id="error_nama" class="error"></div>
+
+            <label>Email</label>
+            <input type="text" id="email" placeholder="example@gmail.com" required>
+            <div id="error_email" class="error"></div>
+
+            <label>Jam Keberangkatan (00.00 - 23.59)</label>
+            <input type="text" id="jam" placeholder="Isi jam keberangkatan kamu" required>
+            <div id="error_jam" class="error"></div>
+
+            <label>Tujuan Keberangkatan</label>
+            <input type="text" id="tujuan" placeholder="Tempat tujuan" required>
+            <div id="error_tujuan" class="error"></div>
+
+            <label>Jumlah Tiket (1–10)</label>
+            <input type="number" id="tiket" placeholder="1-10" required>
+            <div id="error_tiket" class="error"></div>
+
+            <button id="submit">Submit</button>
+        </form>
+    </div>
+
+    <div id="output"></div>
+
+<script>
+    document.getElementById('submit').addEventListener('click', function(event) {
+        event.preventDefault();
+
+        if (validateForm()) {
+            const nama = document.getElementById('nama').value;
+            const email = document.getElementById('email').value;
+            const jam = document.getElementById('jam').value;
+            const tujuan = document.getElementById('tujuan').value;
+            const tiket = document.getElementById('tiket').value;
+
+            document.getElementById('output').innerHTML = `
+                <h3>Data Berhasil Dikirim:</h3>
+                <p><strong>Nama:</strong> ${nama}</p>
+                <p><strong>Email:</strong> ${email}</p>
+                <p><strong>Jam Keberangkatan:</strong> ${jam}</p>
+                <p><strong>Tujuan:</strong> ${tujuan}</p>
+                <p><strong>Jumlah Tiket:</strong> ${tiket}</p>
+            `;
+        }
+    });
+
+    function validateForm() {
+        let isValid = true;
+
+        document.querySelectorAll('.error').forEach(e => e.textContent = '');
+        document.querySelectorAll('input').forEach(i => i.classList.remove('error-input'));
+
+        const nama = document.getElementById('nama').value;
+        if (nama.trim() === '' || nama.length > 30) {
+            document.getElementById('error_nama').textContent = 'Nama maksimal 30 karakter!';
+            document.getElementById('nama').classList.add('error-input');
+            isValid = false;
+        }
+
+        const email = document.getElementById('email').value;
+        const emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,4}$/;
+        if (!email.match(emailPattern)) {
+            document.getElementById('error_email').textContent = 'Format email tidak valid!';
+            document.getElementById('email').classList.add('error-input');
+            isValid = false;
+        }
+
+        const jam = document.getElementById('jam').value;
+        const jamPattern = /^([01]?[0-9]|2[0-3])\.[0-5][0-9]$/;
+        if (!jam.match(jamPattern)) {
+            document.getElementById('error_jam').textContent = 'Jam tidak valid!';
+            document.getElementById('jam').classList.add('error-input');
+            isValid = false;
+        }
+
+        const tujuan = document.getElementById('tujuan').value;
+        if (tujuan.trim() === '') {
+            document.getElementById('error_tujuan').textContent = 'Tujuan tidak boleh kosong!';
+            document.getElementById('tujuan').classList.add('error-input');
+            isValid = false;
+        }
+
+        const tiket = parseInt(document.getElementById('tiket').value);
+        if (isNaN(tiket) || tiket < 1 || tiket > 10) {
+            document.getElementById('error_tiket').textContent = 'Jumlah tiket 1–10!';
+            document.getElementById('tiket').classList.add('error-input');
+            isValid = false;
+        }
+
+        return isValid;
+    }
+</script>
+
+</body>
+</html>

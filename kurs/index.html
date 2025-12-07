@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kurs Rupiah</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            padding: 20px;
+        }
+
+        fieldset {
+            width: 400px;
+            padding: 20px;
+        }
+
+        table {
+            width: 100%;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 6px;
+            margin: 3px 0;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Kurs Rupiah – Mata Uang Asing</h2>
+
+    <fieldset>
+        <legend>Kalkulator Kurs Rupiah</legend>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Masukkan Nilai</th>
+                    <th>Valas</th>
+                    <th>Nilai Rupiah</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td>
+                        <input type="number" id="nilai" placeholder="contoh: 10">
+                    </td>
+
+                    <td>
+                        <select id="valas">
+                            <option value="usd">US Dollar</option>
+                            <option value="sgd">Dollar Singapore</option>
+                            <option value="myr">Ringgit Malaysia</option>
+                            <option value="jpy">Yen Jepang</option>
+                            <option value="eur">Euro</option>
+                            <option value="sar">Riyal Arab Saudi</option>
+                        </select>
+                    </td>
+
+                    <td>
+                        <input type="text" id="rupiah" readonly>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </fieldset>
+
+    <script src="script.js"></script>
+</body>
+</html>

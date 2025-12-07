@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator Sederhana</title>
+
+    <script>
+        function tambah() {
+            let a = parseFloat(document.getElementById('angka1').value);
+            let b = parseFloat(document.getElementById('angka2').value);
+            alert('Hasil: ' + (a + b));
+        }
+
+        function kurang() {
+            let a = parseFloat(document.getElementById('angka1').value);
+            let b = parseFloat(document.getElementById('angka2').value);
+            alert('Hasil: ' + (a - b));
+        }
+
+        function kali() {
+            let a = parseFloat(document.getElementById('angka1').value);
+            let b = parseFloat(document.getElementById('angka2').value);
+            alert('Hasil: ' + (a * b));
+        }
+
+        function bagi() {
+            let a = parseFloat(document.getElementById('angka1').value);
+            let b = parseFloat(document.getElementById('angka2').value);
+            if (b === 0) {
+                alert('Error: Pembagian dengan nol tidak diperbolehkan.');
+            } else {
+                alert('Hasil: ' + (a / b));
+            }
+        }
+    </script>
+</head>
+<body>
+    <h2>Kalkulator Bilangan</h2>
+    <form>
+        <input type="number" id="angka1" placeholder="Masukkan angka pertama" required>
+        <input type="number" id="angka2" placeholder="Masukkan angka kedua" required>
+        <br><br>
+        <button type="button" onclick="tambah()">Tambah (+)</button>
+        <button type="button" onclick="kurang()">Kurang (-)</button>
+        <button type="button" onclick="kali()">Kali (×)</button>
+        <button type="button" onclick="bagi()">Bagi (÷)</button>
+    </form>
+</body>
+</html>

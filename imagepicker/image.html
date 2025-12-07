@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Picker</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            background: white;
+            padding: 20px;
+            width: 300px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        img {
+            width: 100%;
+            border-radius: 8px;
+            margin-top: 15px;
+            display: none;
+        }
+
+        select {
+            padding: 8px;
+            width: 100%;
+            border-radius: 5px;
+        }
+    </style>
+
+    <script>
+        function pilihGambar() {
+            const pilihan = document.getElementById("listGambar").value;
+            const img = document.getElementById("preview");
+
+            if (pilihan === "none") {
+                img.style.display = "none";
+                return;
+            }
+
+            img.src = "img/" + pilihan;
+
+            img.style.display = "block";
+
+            alert("Menampilkan file: " + pilihan);
+        }
+    </script>
+</head>
+
+<body>
+
+    <div class="container">
+        <h3>Image Picker</h3>
+
+        <select id="listGambar" onchange="pilihGambar()">
+            <option value="none">-- Pilih Gambar --</option>
+            <option value="ibanezsvs.jpeg">ibanezsvs.jpeg</option>
+            <option value="lespaul.jpeg">lespaul.jpeg</option>
+            <option value="SG.jpeg">SG.jpeg</option>
+            <option value="stratocaster.jpeg">stratocaster.jpeg</option>
+            <option value="telecaster.jpeg">telecaster.jpeg</option>
+        </select>
+
+        <img id="preview" src="">
+    </div>
+
+</body>
+</html>
