@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registrasi Seminar</title>
+
+    <!-- Bootstrap 5 -->
+    <link rel="stylesheet" href="./node_modules/bootstrap/dist/css/bootstrap.min.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg bg-body-tertiary">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">
+                <img src="./assets/Tokopedia.png" alt="Logo" width="30" height="24">
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarSupportedContent">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link" href="./index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="./registrasi.html">Registrasi Seminar</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="./peserta.html">Registrasi Peserta</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="./data.html">Data Peserta</a>
+                    </li>
+                </ul>
+
+                <form class="d-flex">
+                    <input class="form-control me-2" type="search" placeholder="Search">
+                    <button class="btn btn-outline-success">Search</button>
+                </form>
+            </div>
+        </div>
+    </nav>
+    <!-- END NAVBAR -->
+
+    <!-- FORM -->
+    <div class="container my-5">
+        <h3 class="mb-4">Form Registrasi Seminar</h3>
+
+        <form>
+            <div class="row mb-3">
+                <label class="col-md-4 col-form-label">Kode</label>
+                <div class="col-md-8">
+                    <input type="text" class="form-control" placeholder="Masukkan Kode Acara" required>
+                </div>
+            </div>
+
+            <div class="row mb-3">
+                <label class="col-md-4 col-form-label">Nama Kegiatan</label>
+                <div class="col-md-8">
+                    <input type="text" class="form-control" placeholder="Nama kegiatan" required>
+                </div>
+            </div>
+
+            <div class="row mb-3">
+                <label class="col-md-4 col-form-label">Tanggal Mulai</label>
+                <div class="col-md-8">
+                    <div class="input-group">
+                        <input type="date" class="form-control" required>
+                        <span class="input-group-text">
+                            <i class="fa fa-calendar"></i>
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mb-3">
+                <label class="col-md-4 col-form-label">Tanggal Akhir</label>
+                <div class="col-md-8">
+                    <div class="input-group">
+                        <input type="date" class="form-control" required>
+                        <span class="input-group-text">
+                            <i class="fa fa-calendar-check-o"></i>
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mb-3">
+                <label class="col-md-4 col-form-label">Biaya</label>
+                <div class="col-md-8">
+                    <input type="text" class="form-control" placeholder="Rp." required>
+                </div>
+            </div>
+
+            <div class="row mb-3">
+                <label class="col-md-4 col-form-label">Tempat</label>
+                <div class="col-md-8">
+                    <input type="text" class="form-control" required>
+                </div>
+            </div>
+
+            <div class="row mb-3">
+                <label class="col-md-4 col-form-label">Latitude</label>
+                <div class="col-md-8">
+                    <input type="text" class="form-control" required>
+                </div>
+            </div>
+
+            <div class="row mb-3">
+                <label class="col-md-4 col-form-label">Longitude</label>
+                <div class="col-md-8">
+                    <input type="text" class="form-control" required>
+                </div>
+            </div>
+
+            <div class="row mb-3">
+                <label class="col-md-4 col-form-label">Jenis Kegiatan</label>
+                <div class="col-md-8">
+                    <select class="form-select" required>
+                        <option value="">-- Pilih --</option>
+                        <option>Wisuda</option>
+                        <option>Pernikahan</option>
+                        <option>Konser</option>
+                        <option>Birthday</option>
+                        <option>Pesta</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="row mb-3">
+                <label class="col-md-4 col-form-label">PIC</label>
+                <div class="col-md-8">
+                    <input type="text" class="form-control" required>
+                </div>
+            </div>
+
+            <div class="row mb-4">
+                <label class="col-md-4 col-form-label">Deskripsi</label>
+                <div class="col-md-8">
+                    <textarea class="form-control" rows="4" required></textarea>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="offset-md-4 col-md-8">
+                    <button type="submit" class="btn btn-primary">
+                        Submit
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+    <!-- END FORM -->
+
+    <script src="./node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
